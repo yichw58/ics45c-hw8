@@ -151,7 +151,6 @@ ostream& operator<<(ostream& out, const Student& s) {
     out << setw(8) << "Final:" << s.final_score << '\n';
     out << setw(8) << "Total:" << s.course_score << '\n';
     out << setw(8) << "Grade:" << s.course_grade << '\n';
-    out << '\n';
 
     return out;
 }
@@ -187,7 +186,7 @@ istream& operator>>(istream& in, Gradebook& b) {
 
 ostream& operator<<(ostream& out, const Gradebook& b) {
     copy(b.students.begin(), b.students.end(),
-         ostream_iterator<Student>(out));
+         ostream_iterator<Student>(out, "\n"));
 
     return out;
 }
